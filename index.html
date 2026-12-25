@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Theriva Biologics, Inc. (NYSE American: TOVX) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Theriva Biologics (NYSE American: TOVX) investor relations page. Not affiliated with Theriva Biologics, Inc.; the official IR site is https://therivabio.com/investors/.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#003399,#00a4ff,#00cc00" --strategy full-palette  (full-palette)
+     accent   #00a4ff oklch(0.694 0.173 244.6)
+     accent-2 #00cc00 oklch(0.732 0.249 142.5)
+     deep     #003399 oklch(0.371 0.173 262.1)
+     measured: white on --accent-ink 7.07:1, --accent-ink on --paper 6.87:1, --text-mid on --tint 5.66:1 */
+  --H: 262.1; --Hn: 262.1;
+  --accent:        oklch(0.694 0.173 244.6); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.694 0.173 244.6 / 0.14);
+  --accent-lt:     oklch(0.86 0.074 244.6); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.46 0.114 244.6); /* TEXT, links, primary-button background */
+  --accent-ink-d:  oklch(0.40 0.099 244.6); /* hover */
+  --accent-2:      oklch(0.732 0.249 142.5); /* real */
+  --accent-2-lt:   oklch(0.86 0.199 142.5);
+  --accent-2-ink:  oklch(0.46 0.156 142.5);
+  --ink:           oklch(0.26 0.030 262.1); /* headings */
+  --deep:          oklch(0.371 0.173 262.1); /* permanently dark band; real */
+  --deep-2:        oklch(0.301 0.138 262.1); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 262.1);
+  --card:          oklch(0.996 0.001 262.1);
+  --tint:          oklch(0.965 0.016 262.1); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 262.1); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.030 262.1);
+  --text-mid:      oklch(0.49 0.030 262.1);
+  --line:          oklch(0.30 0.010 262.1 / 0.13);
+  --line-d:        oklch(0.98 0.009 262.1 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.40 0.099 244.6 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 262.1 / 0.05);
+  --serif:         'Montserrat', system-ui, sans-serif;
+  --sans:          'Roboto', system-ui, sans-serif;
+  --mono:          'Spline Sans Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:405px){.nav-tick{display:none}}
+/* mc:layer */
+/* editorial-asymmetric: ragged 0.85/1.15 columns, ruled lists, photo halves to the viewport edge */
+:root{--wrap:1180px}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(2.3rem,4.5vw,3.85rem);line-height:1.05;letter-spacing:-.025em;font-weight:700}
+h1 .hl{color:var(--accent-2-ink)}
+h2{font-size:clamp(1.75rem,3.3vw,2.75rem);line-height:1.15;margin-bottom:18px}
+h3{font-size:1.05rem}
+.nw{white-space:nowrap}
+.eyebrow::before{width:9px;height:10px;border-radius:0;background:var(--accent-2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+sup.fn{line-height:0;margin-left:1px} sup.fn a{font:500 .68em/1 var(--mono);color:var(--accent-ink);padding:2px 1px}
+.sec-dark sup.fn a{color:var(--accent-lt)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+
+/* navy header: the company's white mark */
+.site-nav{background:var(--deep-2);border-bottom-color:var(--line-d)}
+.nav-links a:not(.btn){color:oklch(0.93 0.012 262)} .nav-links a:not(.btn):hover,.nav-links a.active{color:#fff}
+.nav-links a.active{text-decoration-color:var(--accent-2)}
+.nav-burger span{background:#fff} .site-nav :focus-visible{outline-color:var(--accent-lt)}
+.site-nav .btn-primary{background:var(--accent-lt);color:var(--deep-2)} .site-nav .btn-primary:hover{background:#fff}
+.nav-brand{color:#fff} .nav-brand img{height:42px;width:auto}
+@media (max-width:900px){.nav-links{background:var(--deep-2)} .nav-brand img{height:36px}}
+
+/* hero */
+.hero{padding:clamp(34px,4.4vw,58px) 0}
+.hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(24px,3.4vw,48px);align-items:center}
+.hero .lead{margin-top:18px}
+.hero .cta-row{margin:22px 0 24px}
+.site-nav .btn .arw{display:none}
+.site-nav .nav-brand *:not(img){color:oklch(0.88 0.03 262)}
+table.pipe tbody tr:last-child th{border-bottom:0}
+.proofs{list-style:none;border-bottom:1px solid var(--line)}
+.proofs li{display:grid;grid-template-columns:12rem 1fr;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.proofs b{font:700 1.5rem/1.15 var(--serif);letter-spacing:-.02em;color:var(--accent-ink)}
+.proofs span{font-size:.9rem;line-height:1.45;color:var(--text-mid)}
+
+/* signature: stroma wipe */
+@property --cut{syntax:'<percentage>';inherits:true;initial-value:50%}
+.wipe{margin:0}
+.wipe-stage{position:relative;--cut:50%;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -38px oklch(0.37 0.17 262/.55)}
+.wipe-stage img{width:100%;height:auto}
+.wipe-stage .wipe-top{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--cut))}
+.wipe-line{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:var(--accent-ink)}
+.motif-wipe{animation:motif-cut 9s ease-in-out infinite alternate}
+@keyframes motif-cut{0%,8%{--cut:90%}92%,100%{--cut:6%}}
+.paused .motif-wipe{animation-play-state:paused} .held .motif-wipe{animation:none}
+.wipe-ctl{display:flex;align-items:center;gap:12px;margin-top:14px}
+.wipe-ctl input{flex:1;min-width:60px;height:44px;accent-color:var(--accent-ink);cursor:ew-resize}
+.wipe-ctl .tag{font:500 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text-mid)}
+.wipe-ctl .tag-v{color:var(--accent-2-ink)}
+.wipe-ctl button{min-height:44px;min-width:68px;border:1.5px solid var(--tint-2);background:var(--card);border-radius:8px;color:var(--accent-ink);font-size:.8rem;font-weight:500}
+.wipe .cap{display:block;font-size:.8rem;color:var(--text-mid)}
+
+/* science (dark) */
+.science{background-color:var(--deep)}
+.sci-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(30px,5vw,72px);align-items:center}
+.science{overflow:clip}
+.virus img{width:122%;max-width:none;margin-left:-16%;height:auto;filter:drop-shadow(0 30px 40px oklch(0.15 0.08 262/.55))}
+.sec-dark .eyebrow{color:var(--accent-lt)}
+.sec-dark.science .eyebrow,.science sup.fn a{color:oklch(0.95 0.025 245)} .sec-dark .eyebrow::before{background:var(--accent-2)}
+.sci-copy p{color:oklch(0.93 0.015 262)}
+.actions{list-style:none;counter-reset:a;display:grid;grid-template-columns:1fr 1fr;column-gap:30px;margin:26px 0}
+.actions li{counter-increment:a;border-top:1px solid var(--line-d);padding:16px 0 18px}
+.actions h3::before{content:counter(a) " ";font-family:var(--mono);font-weight:400;color:var(--accent-lt);margin-right:6px}
+.actions p{font-size:.92rem;margin-top:6px}
+
+/* results */
+.sec-white.results{padding:clamp(56px,6vw,76px) 0}
+.key{float:right;margin-top:14px}
+.res-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,5vw,72px);align-items:start}
+.res-copy p+p{margin-top:14px}
+.res-copy .pub{margin-top:28px;padding-top:22px;border-top:3px solid var(--accent-2);font:500 clamp(1.4rem,2.3vw,1.9rem)/1.3 var(--serif);color:var(--ink)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.chart h3{font-size:.95rem;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.chart .key+h3{border:0;padding:0;margin-top:12px}
+.key{display:flex;gap:16px;font-size:.8rem;color:var(--text-mid)}
+.key>span::before{content:'';display:inline-block;width:14px;height:10px;margin-right:7px;background:var(--tint-2);border-radius:2px}
+.key .k-vcn::before{background:var(--accent-ink)}
+.metric{padding:8px 74px 4px 0}
+.metric p{font-size:.86rem;margin-bottom:5px;color:var(--text)} .metric em{font:400 .74rem var(--mono);color:var(--text-mid);margin-left:8px}
+.bar{position:relative;height:15px;margin-bottom:3px}
+.bar::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:0 3px 3px 0;background:var(--tint-2)}
+.bar.vcn::before{background:var(--accent-ink)}
+.bar span{position:absolute;left:calc(var(--w) + 8px);top:50%;transform:translateY(-50%);font:500 .78rem var(--mono);white-space:nowrap;color:var(--text-mid)}
+.bar.vcn span{color:var(--accent-ink)}
+.chart .note{font-size:.76rem;line-height:1.55;color:var(--text-mid);margin-top:12px;padding-top:12px;border-top:1px solid var(--line);max-width:none}
+
+/* motion: one slow float on the virus; hex cells and bars fill once when their panel reveals */
+.motif-float{animation:motif-float 8s ease-in-out infinite alternate}
+@keyframes motif-float{from{translate:0 -9px;rotate:-1.5deg}to{translate:0 9px;rotate:1.5deg}}
+.chart.in .bar::before{animation:motif-grow 1s var(--ease) backwards}
+@keyframes motif-grow{from{width:calc(var(--w) * .4)}}
+.dots.in .g16 i.motif-cell:nth-child(-n+16),.dots.in .g11 i.motif-cell:nth-child(-n+11){animation:motif-cell .45s var(--ease) backwards}
+@keyframes motif-cell{from{opacity:.65;scale:.7}}
+.grid i:nth-child(2){animation-delay:40ms!important}.grid i:nth-child(3){animation-delay:80ms!important}.grid i:nth-child(4){animation-delay:120ms!important}.grid i:nth-child(5){animation-delay:160ms!important}.grid i:nth-child(6){animation-delay:200ms!important}.grid i:nth-child(7){animation-delay:240ms!important}.grid i:nth-child(8){animation-delay:280ms!important}.grid i:nth-child(9){animation-delay:320ms!important}.grid i:nth-child(10){animation-delay:360ms!important}.grid i:nth-child(11){animation-delay:400ms!important}.grid i:nth-child(12){animation-delay:440ms!important}.grid i:nth-child(13){animation-delay:480ms!important}.grid i:nth-child(14){animation-delay:520ms!important}.grid i:nth-child(15){animation-delay:560ms!important}.grid i:nth-child(16){animation-delay:600ms!important}
+@media (prefers-reduced-motion:reduce){.chart .bar::before,.chart.in .bar::before,.dots .grid i.motif-cell{animation:none!important}}
+
+/* photo halves */
+.phase3,.team{padding:0;display:grid}
+.phase3{grid-template-columns:1.04fr .96fr} .team{grid-template-columns:1.04fr .96fr}
+.half-photo{position:relative;margin:0;min-height:320px}
+.half-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.team .half-photo img{object-position:30% 40%}
+.half-copy{padding:clamp(52px,6vw,84px) max(22px,calc((100vw - var(--wrap))/2)) clamp(52px,6vw,84px) clamp(26px,4vw,56px)}
+.team .half-copy{padding-left:max(22px,calc((100vw - var(--wrap))/2));padding-right:clamp(26px,4vw,56px)}
+.half-copy>p+p{margin-top:14px}
+.steps{list-style:none;margin-top:26px}
+.steps li{display:grid;grid-template-columns:6.6em 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:.93rem}
+.steps .when{font:500 .82rem/1.8 var(--mono);color:var(--accent-ink)}
+
+/* combination (gravest stock) */
+.ras{background-color:var(--deep-2)}
+.ras-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,5vw,72px);align-items:center}
+.ras-copy p{color:oklch(0.93 0.015 262)} .ras-copy p+p{margin-top:14px}
+.dots-title{font:500 1rem/1.4 var(--serif);color:#fff;margin-bottom:8px}
+.dot-row{display:grid;grid-template-columns:6.4rem 1fr;column-gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line-d)}
+.dot-row .n{grid-row:span 2;font:700 3.2rem/1 var(--serif);color:#fff;white-space:nowrap}
+.dot-row .n small{font-size:1.1rem;font-weight:500;color:oklch(0.82 0.04 262)}
+.dot-row .who{font-size:.9rem;color:oklch(0.93 0.015 262);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(17,1fr);gap:3px}
+.grid i{aspect-ratio:1/1.12;background:oklch(1 0 0/.16);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.g16 i:nth-child(-n+16){background:var(--accent-2)} .g11 i:nth-child(-n+11){background:var(--accent-lt)}
+
+/* pipeline */
+.pipe-head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:28px}
+.pipe-head h2{margin:0} .pipe-head p{color:var(--text-mid)}
+.table-scroll{background:var(--card)}
+table.fin.pipe{min-width:760px}
+table.pipe th,table.pipe td{padding:16px 10px;vertical-align:middle}
+table.pipe tbody th{font:600 .95rem/1.35 var(--serif);color:var(--ink);padding-left:20px;width:25%}
+table.pipe thead th{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text-mid)}
+table.pipe thead th:first-child{padding-left:20px}
+table.pipe th small{display:block;font:400 .8rem/1.4 var(--sans);color:var(--text-mid);margin-top:3px}
+table.pipe td{width:10%;font-size:.86rem} table.pipe td:last-child{width:30%;padding-right:20px}
+table.pipe td.on::before,table.pipe td.now::before,table.pipe td.next::before{content:'';display:block;height:14px;border-radius:3px}
+table.pipe td.on::before{background:var(--accent-ink)}
+table.pipe td.now::before{background:repeating-linear-gradient(115deg,var(--accent-ink) 0 5px,var(--accent) 5px 10px)}
+table.pipe td.next::before{border:1.5px dashed var(--accent-ink);height:11px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tumors{display:grid;grid-template-columns:1.25fr 1.05fr .7fr;gap:32px;margin-top:40px}
+.tumors>div{border-top:2px solid var(--accent-ink);padding-top:16px}
+.tumors p{font-size:.93rem;margin-top:8px}
+
+/* team */
+.people{list-style:none;margin-top:6px}
+.people li{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.people img{width:84px;height:92px;object-fit:cover;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}
+.people p{font-size:.9rem;margin-top:4px;line-height:1.5}
+.board{font-size:.86rem;color:var(--text-mid);border-top:1px solid var(--line);padding-top:16px}
+
+/* investors */
+.investors{padding-bottom:clamp(56px,6vw,84px)}
+.inv-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,4.4vw,60px)}
+.investors .cta-row{margin:4px 0 26px;gap:10px}
+.facts>div{display:grid;grid-template-columns:10.5em 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line);font-size:.92rem}
+.facts dt{font:500 .72rem/2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--text-mid)}
+.facts a{color:var(--accent-ink);text-decoration:underline;overflow-wrap:anywhere}
+.news-h{margin:30px 0 6px}
+.news{list-style:none}
+.news li{display:grid;grid-template-columns:10.5em 1fr;gap:16px;border-top:1px solid var(--line)}
+.news time{font:400 .78rem var(--mono);color:var(--text-mid);padding-top:15px}
+.news a{display:flex;align-items:center;min-height:48px;padding:10px 0;color:var(--accent-ink);font-size:.93rem;text-decoration:underline;text-decoration-color:var(--tint-2);text-underline-offset:3px}
+.inv-photo{position:relative;margin:0;min-height:320px}
+.inv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px}
+
+/* footer */
+footer{background:var(--deep-2);color:oklch(0.82 0.02 262)}
+.fls,.market-note{color:oklch(0.78 0.02 262)} .fls b{color:#fff}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line-d)}
+.footer-links a{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.sources-h{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.sources{columns:2;column-gap:40px;padding-left:1.6em;font-size:.78rem;line-height:1.55}
+.sources li{break-inside:avoid;margin-bottom:6px} .sources a{text-decoration:underline;text-underline-offset:3px}
+.sources li:target{color:#fff;background:oklch(1 0 0/.1)}
+
+@media (max-width:1040px){ .nav-links{gap:16px} }
+@media (max-width:900px){
+  .hero-grid,.sci-grid,.res-grid,.ras-grid,.inv-grid,.pipe-head,.tumors{grid-template-columns:minmax(0,1fr)}
+  .phase3,.team{grid-template-columns:minmax(0,1fr)}
+  .half-photo{order:-1;aspect-ratio:3/2;min-height:0;max-height:340px;width:100%}
+  .half-copy,.team .half-copy{padding:44px 22px 48px}
+  .virus{max-width:400px;width:100%;margin-inline:auto}
+  .virus img{width:100%;margin-left:0}
+  .sources{columns:1}
+  .inv-photo{order:-1;aspect-ratio:3/2;min-height:0;max-height:340px;width:100%}
+}
+@media (max-width:640px){
+  .actions{grid-template-columns:1fr}
+  .proofs li{grid-template-columns:1fr;gap:2px}
+  h1{font-size:2.45rem}
+  .wipe-ctl{flex-wrap:wrap} .wipe-ctl input{order:3;flex-basis:100%} .wipe-ctl .tag-v{margin-left:auto}
+  .chart{padding:18px 16px}
+  .key{float:none;margin:0;flex-wrap:wrap}
+  .chart .key+h3{margin-top:12px}
+  .team .half-photo img{object-position:30% 12%}
+  .facts>div{grid-template-columns:1fr;gap:2px}
+  .news li{grid-template-columns:1fr;gap:0} .news time{padding-top:12px}
+  .news a{padding-top:2px}
+  .cta-row .btn{width:100%;justify-content:center}
+  table.fin.pipe{min-width:0}
+  table.pipe,table.pipe tbody{display:block}
+  table.pipe thead{position:absolute;left:-9999px}
+  table.pipe tbody tr{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;padding:16px;border-bottom:1px solid var(--line)}
+  table.pipe tbody tr:last-child{border-bottom:0}
+  table.fin.pipe th,table.fin.pipe td{border:0;padding:0;width:auto}
+  table.pipe tbody th{grid-column:1/-1;width:auto;margin-bottom:12px}
+  table.pipe td::before{content:'';display:block;height:14px;border-radius:3px;background:var(--line)}
+  table.pipe td[data-l]::after{content:attr(data-l);display:block;font:400 .66rem var(--mono);color:var(--text-mid);margin-top:5px}
+  table.fin.pipe td:last-child{grid-column:1/-1;width:auto;margin-top:12px;padding:0}
+  table.pipe td:last-child::before{display:none}
+}
+/* mc:surface */
+/* Surface derived from the signature: a triangular lattice at +/-60deg, the facets of an icosahedral capsid.
+   Blind white on tinted stock, negative on the navy bands, head wash on white. */
+:root{--blind:oklch(1 0 0/.62);--sheet-neg:oklch(0.9 0.05 245/.055);--sheet-edge:oklch(0.46 0.114 244.6/.22)}
+.sec-white{background-color:var(--paper);background-image:linear-gradient(to bottom,var(--tint) 0,transparent 240px),linear-gradient(var(--sheet-edge),var(--sheet-edge)),linear-gradient(var(--sheet-edge),var(--sheet-edge));background-size:100% 100%,1px 100%,1px 100%;background-position:0 0,11px 0,calc(100% - 11px) 0;background-repeat:no-repeat}
+.hero.sec-white{background-image:radial-gradient(90% 80% at 82% 40%,oklch(0.694 0.173 244.6/.13),transparent 62%),linear-gradient(to bottom,var(--tint) 0,transparent 260px);background-size:auto;background-position:0 0}
+.sec-tint{background-color:var(--tint);background-image:repeating-linear-gradient(60deg,var(--blind) 0 1px,transparent 1px 34px),repeating-linear-gradient(-60deg,var(--blind) 0 1px,transparent 1px 34px)}
+.sec-dark.science{background-color:var(--deep);background-image:radial-gradient(60% 70% at 24% 50%,oklch(0.694 0.173 244.6/.17),transparent 70%),repeating-linear-gradient(60deg,var(--sheet-neg) 0 1px,transparent 1px 44px),repeating-linear-gradient(-60deg,var(--sheet-neg) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,var(--sheet-neg) 0 1px,transparent 1px 38px)}
+.sec-dark.ras{background-color:var(--deep-2);background-image:linear-gradient(115deg,transparent 46%,oklch(0.371 0.173 262/.75) 100%),repeating-linear-gradient(60deg,var(--sheet-neg) 0 1px,transparent 1px 26px),repeating-linear-gradient(-60deg,var(--sheet-neg) 0 1px,transparent 1px 26px)}
+.table-scroll{background:var(--card)}
+@media print{.sec-white,.sec-tint,.sec-dark,.sec-dark.science,.sec-dark.ras{background-image:none}.sec-dark{color:#000;background-color:#fff}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Theriva Biologics, Inc. Official investor relations: <a href="https://therivabio.com/investors/" target="_blank" rel="noopener">therivabio.com/investors</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo-white.svg" alt="Theriva Biologics" width="303" height="74"></span><span class="nav-tick">NYSE American: TOVX</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#science">Science</a></li>
+        <li><a href="#results">Trial results</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000894158&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://therivabio.com/wp-content/uploads/2026/12/Theriva_Corporate_Presentation_Dec_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero sec-white" id="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Clinical-stage immuno-oncology</p>
+      <h1 id="h1">Oncolytic viruses built to break through <span class="hl">the tumor's barrier</span></h1>
+      <p class="lead">Theriva's lead candidate, <span class="nw">VCN-01</span>, is given intravenously. It is designed to replicate selectively in tumor cells and to degrade the stroma, the dense wall that shields solid tumors from treatment.<sup class="fn"><a href="#fn-1" id="fr-1">1</a></sup></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://therivabio.com/wp-content/uploads/2026/12/Theriva_Corporate_Presentation_Dec_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=hero">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#results">See the trial results</a>
+      </div>
+      <ul class="proofs">
+        <li><b>10.8 months</b><span>Median overall survival with <span class="nw">VCN-01</span> plus chemotherapy, against 8.6 months on chemotherapy alone. VIRAGE Phase 2b, pancreatic cancer.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>148 patients</b><span>treated with <span class="nw">VCN-01</span> across several cancers and combinations.<sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+        <li><b>Phase 3 design</b><span>FDA general agreement, March 2026.<sup class="fn"><a href="#fn-2" id="fr-2">2</a></sup></span></li>
+      </ul>
+    </div>
+    <figure class="wipe" id="hero-motif">
+      <div class="wipe-stage motif-wipe" id="wipe-stage">
+        <img src="img/stroma-intact.webp" width="980" height="770" alt="Illustration of a tumor wrapped in a dense layer of stroma and fibroblasts">
+        <img class="wipe-top" src="img/stroma-degraded.webp" width="980" height="770" alt="Illustration of the same tumor with VCN-01 particles releasing PH20 enzyme and opening the stroma">
+        <span class="wipe-line" aria-hidden="true"></span>
+      </div>
+      <figcaption>
+        <div class="wipe-ctl">
+          <span class="tag">Stroma intact</span>
+          <input type="range" id="wipe-range" min="0" max="100" value="50" aria-label="Move the divider between stroma intact and VCN-01 opening it">
+          <span class="tag tag-v"><span class="nw">VCN-01</span> opens it</span>
+          <button type="button" id="wipe-pause" aria-pressed="false">Pause</button>
+        </div>
+        <span class="cap">The intended mechanism, as drawn in Theriva's December 2026 presentation.<sup class="fn"><a href="#fn-1">1</a></sup></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec-dark science" id="science" aria-labelledby="h-sci">
+  <div class="wrap sci-grid">
+    <div class="virus reveal">
+      <img class="motif-float" src="img/vcn01-virus.webp" width="768" height="769" alt="Rendering of VCN-01, an icosahedral adenovirus with modified fibers">
+    </div>
+    <div class="sci-copy reveal">
+      <p class="eyebrow"><span class="nw">VCN-01</span> (zabilugene almadenorepvec)</p>
+      <h2 id="h-sci">One virus, four ways against a solid tumor</h2>
+      <p>Pancreatic and other solid tumors sit inside a dense matrix, the stroma, that hampers chemotherapy, immune cells and viruses alike. <span class="nw">VCN-01</span> is an engineered human adenovirus that carries an enzyme, PH20 hyaluronidase, expressed after the virus replicates inside the tumor.<sup class="fn"><a href="#fn-3" id="fr-3">3</a></sup></p>
+      <ol class="actions">
+        <li><h3>Systemic</h3><p>Infused into a vein, it is designed to reach the primary tumor and metastases, and to detarget the liver.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><h3>Selective</h3><p>It replicates in tumor cells and lyses them, designed to spare healthy tissue.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+        <li><h3>Stroma-degrading</h3><p>PH20 is intended to break down hyaluronic acid so other cancer therapies can get in.<sup class="fn"><a href="#fn-3">3</a></sup></p></li>
+        <li><h3>Immunogenic</h3><p>Designed to turn "cold" tumors "hot" and draw an anti-tumor immune response.<sup class="fn"><a href="#fn-1">1</a></sup></p></li>
+      </ol>
+      <p><span class="nw">VCN-01</span> grew out of the adenovirus work of Dr. Ramon Alemany's laboratory. Behind it, Theriva's <span class="nw">VCN-X</span> discovery program includes Albumin Shield technology, meant to protect oncolytic viruses from antibodies so they can be dosed repeatedly, with preclinical proof of concept.<sup class="fn"><a href="#fn-3">3</a></sup><sup class="fn"><a href="#fn-4" id="fr-4">4</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white results" id="results" aria-labelledby="h-res">
+  <div class="wrap res-grid">
+    <div class="res-copy reveal">
+      <p class="eyebrow">VIRAGE · randomized Phase 2b</p>
+      <h2 id="h-res">Longer survival when <span class="nw">VCN-01</span> joined <span class="nw">first-line</span> chemotherapy</h2>
+      <p>VIRAGE randomized patients with newly diagnosed metastatic pancreatic ductal adenocarcinoma to gemcitabine/nab-paclitaxel with or without intravenous <span class="nw">VCN-01</span>, at sites in Spain and the United States.<sup class="fn"><a href="#fn-5" id="fr-5">5</a></sup> It met its primary endpoints.<sup class="fn"><a href="#fn-2">2</a></sup></p>
+      <p>Gains in survival were larger in patients who received a second <span class="nw">VCN-01</span> dose. The most common <span class="nw">VCN-01</span> side effects, including fever, nausea and weakness, were less frequent after the second dose than the first.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+      <p class="pub">Detailed analyses are published in <i>Nature Medicine</i>.<sup class="fn"><a href="#fn-6" id="fr-6">6</a></sup></p>
+    </div>
+    <div class="chart reveal" data-viz role="group" aria-label="VIRAGE median results in months, chemotherapy alone against VCN-01 plus chemotherapy">
+      <div class="key" aria-hidden="true"><span class="k-soc">Chemotherapy alone</span><span class="k-vcn">Plus <span class="nw">VCN-01</span></span></div>
+      <h3>All patients, 48 per arm</h3>
+      <div class="metric"><p>Overall survival <em>HR 0.57</em></p><div class="bar soc" style="--w:57.3%"><span>8.6</span></div><div class="bar vcn" style="--w:72%"><span>10.8 mo</span></div></div>
+      <div class="metric"><p>Progression-free survival <em>HR 0.55</em></p><div class="bar soc" style="--w:30.7%"><span>4.6</span></div><div class="bar vcn" style="--w:46.7%"><span>7.0 mo</span></div></div>
+      <div class="metric"><p>Duration of response <em>HR 0.22</em></p><div class="bar soc" style="--w:36%"><span>5.4</span></div><div class="bar vcn" style="--w:74.7%"><span>11.2 mo</span></div></div>
+      <h3>Two <span class="nw">VCN-01</span> doses, against chemotherapy patients who reached cycle 4</h3>
+      <div class="metric"><p>Overall survival <em>HR 0.44</em></p><div class="bar soc" style="--w:77.3%"><span>11.6</span></div><div class="bar vcn" style="--w:98.7%"><span>14.8 mo</span></div></div>
+      <div class="metric"><p>Progression-free survival <em>HR 0.48</em></p><div class="bar soc" style="--w:49.3%"><span>7.4</span></div><div class="bar vcn" style="--w:74.7%"><span>11.2 mo</span></div></div>
+      <p class="note">Medians in months. Two-sided log-rank p for all patients: 0.0546 overall survival, 0.0105 progression-free survival, 0.0035 duration of response; the study set a one-sided alpha of 0.05 (two-sided 0.1). Duration of response covers patients who responded. The two-dose comparison is a subgroup analysis.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tint phase3" id="phase3" aria-labelledby="h-p3">
+  <figure class="half-photo">
+    <img src="img/lab-plate-tall.webp" width="597" height="746" alt="Close view of a cell culture well plate in a laboratory">
+  </figure>
+  <div class="half-copy reveal">
+    <p class="eyebrow">What comes next</p>
+    <h2 id="h-p3">A pivotal trial designed with FDA and EMA input</h2>
+    <p>In March 2026 the FDA gave general agreement on the Phase 3 design, consistent with earlier advice from the European Medicines Agency: a single randomized, double-blind study, if successful, could support a biologics license application. The planned trial compares repeated <span class="nw">VCN-01</span> cycles plus chemotherapy with placebo plus chemotherapy, with overall survival as the primary endpoint and an initial sample of about 450 patients.<sup class="fn"><a href="#fn-2">2</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></p>
+    <p>Theriva is seeking financing and partnerships to run it.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    <ol class="steps">
+      <li><span class="when">Aug 2026</span><span>VIRAGE2 dosing begins: a Phase 2a study of a three-dose <span class="nw">VCN-01</span> regimen, doses two months apart.<sup class="fn"><a href="#fn-7" id="fr-7">7</a></sup></span></li>
+      <li><span class="when">Dec 2026</span><span>Two patients have received three doses; the regimen has been well tolerated in both.<sup class="fn"><a href="#fn-7">7</a></sup></span></li>
+      <li><span class="when">Q1 2027</span><span>VIRAGE2 enrollment expected to be complete (six evaluable patients).<sup class="fn"><a href="#fn-7">7</a></sup><sup class="fn"><a href="#fn-1">1</a></sup></span></li>
+      <li><span class="when">Q3 2027</span><span>Initial VIRAGE2 pharmacodynamic data expected.<sup class="fn"><a href="#fn-7">7</a></sup></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec-dark ras" id="combination" aria-labelledby="h-ras">
+  <div class="wrap ras-grid">
+    <div class="ras-copy reveal">
+      <p class="eyebrow">Preclinical · interim</p>
+      <h2 id="h-ras">Pairing <span class="nw">VCN-01</span> with a new pancreatic cancer drug</h2>
+      <p>Theriva is testing <span class="nw">VCN-01</span> with daraxonrasib, Revolution Medicines' pan-RAS inhibitor, approved as RASONQUE. In mice bearing human pancreatic cancer tumors, the pair produced greater antitumor effects than either agent alone in both models tested, with no observed increase in toxicity.<sup class="fn"><a href="#fn-7">7</a></sup></p>
+      <p>These are interim results in immunodeficient mice, and future clinical trials are needed to confirm any benefit in people.<sup class="fn"><a href="#fn-7">7</a></sup></p>
+    </div>
+    <div class="dots reveal" data-viz role="img" aria-label="Complete tumor regressions at day 36 in the MiaPaCa-2 mouse model: 16 of 17 tumors with VCN-01 plus daraxonrasib, 11 of 17 with daraxonrasib alone, none with VCN-01 alone">
+      <p class="dots-title">Complete tumor regressions, day 36, MiaPaCa-2 model</p>
+      <div class="dot-row"><span class="n">16<small>/17</small></span><span class="who"><span class="nw">VCN-01</span> + daraxonrasib</span><span class="grid g16"><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i></span></div>
+      <div class="dot-row"><span class="n">11<small>/17</small></span><span class="who">Daraxonrasib alone</span><span class="grid g11"><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i></span></div>
+      <div class="dot-row"><span class="n">0</span><span class="who"><span class="nw">VCN-01</span> alone</span><span class="grid g0"><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i><i class="motif-cell"></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-white pipeline" id="pipeline" aria-labelledby="h-pipe">
+  <div class="wrap">
+    <div class="pipe-head reveal">
+      <h2 id="h-pipe">A platform that reaches past the pancreas</h2>
+      <p><span class="nw">VCN-01</span> holds FDA Fast Track and US and EU orphan designations for pancreatic cancer, and orphan and Rare Pediatric Disease designations for retinoblastoma.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+    </div>
+    <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Pipeline">
+      <table class="fin pipe">
+        <thead><tr><th scope="col">Program</th><th scope="col">Preclinical</th><th scope="col">Phase 1</th><th scope="col">Phase 2</th><th scope="col">Phase 3</th><th scope="col">Where it stands</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pancreatic cancer<small><span class="nw">VCN-01</span>, intravenous, with chemotherapy</small></th><td data-l="Preclinical" class="on"><span class="sr">done</span></td><td data-l="Phase 1" class="on"><span class="sr">done</span></td><td data-l="Phase 2" class="on"><span class="sr">Phase 2b complete</span></td><td data-l="Phase 3" class="next"><span class="sr">planned</span></td><td>VIRAGE2 dosing study under way; Phase 3 designed</td></tr>
+          <tr><th scope="row">Retinoblastoma<small><span class="nw">VCN-01</span>, injected into the eye</small></th><td data-l="Preclinical" class="on"><span class="sr">done</span></td><td data-l="Phase 1" class="on"><span class="sr">done</span></td><td data-l="Phase 2" class="next"><span class="sr">planned</span></td><td data-l="Phase 3" class="next"><span class="sr">planned</span></td><td>Planning a <span class="nw">Phase 2/3</span> trial</td></tr>
+          <tr><th scope="row">Brain tumors<small><span class="nw">VCN-01</span>, intravenous</small></th><td data-l="Preclinical" class="on"><span class="sr">done</span></td><td data-l="Phase 1" class="now"><span class="sr">under way</span></td><td data-l="Phase 2"></td><td data-l="Phase 3"></td><td>Investigator-sponsored Phase 1 under way</td></tr>
+          <tr><th scope="row">Solid tumors<small><span class="nw">VCN-X</span> and Albumin Shield viruses</small></th><td data-l="Preclinical" class="now"><span class="sr">under way</span></td><td data-l="Phase 1"></td><td data-l="Phase 2"></td><td data-l="Phase 3"></td><td>Preclinical studies under way</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tumors">
+      <div class="reveal">
+        <h3>Retinoblastoma</h3>
+        <p>A Phase 1 study at Hospital Sant Joan de Déu, Barcelona, treated nine children whose eye cancer had resisted standard therapy and who faced removal of the eye. Three reached complete responses after additional eye-conserving therapy. Eye inflammation (uveitis) was the main side effect.<sup class="fn"><a href="#fn-1">1</a></sup></p>
+        <p>Theriva met with the FDA in August 2026 on a <span class="nw">Phase 2/3</span> design and expects further discussions in Q1 2027. Approval by September 30, 2029 could make the company eligible for a Priority Review Voucher.<sup class="fn"><a href="#fn-6">6</a></sup></p>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <h3>Head and neck cancer</h3>
+        <p>In a Phase 1 study of 20 patients whose disease had progressed after earlier therapy, median overall survival was 15.5 and 17.3 months in the two groups (8 and 6 patients) given <span class="nw">VCN-01</span> two weeks before durvalumab, and 10.3 months with same-day dosing. Published in <i>Clinical Cancer Research</i>.<sup class="fn"><a href="#fn-8" id="fr-8">8</a></sup></p>
+      </div>
+      <div class="reveal" style="--d:.16s">
+        <h3>Brain tumors</h3>
+        <p>A University of Leeds study gives one intravenous dose before planned surgery, then measures whether the virus reached the tumor.<sup class="fn"><a href="#fn-5">5</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tint team" id="team" aria-labelledby="h-team">
+  <div class="half-copy reveal">
+    <p class="eyebrow">Leadership · Rockville and Barcelona</p>
+    <h2 id="h-team">The people carrying <span class="nw">VCN-01</span> forward</h2>
+    <ul class="people">
+      <li><img src="img/shallcross.webp" width="292" height="292" alt="Steven Shallcross"><div><h3>Steven Shallcross</h3><p>Chief Executive Officer, Chief Financial Officer and director. CEO since 2018; joined as CFO in 2015.<sup class="fn"><a href="#fn-1">1</a></sup></p></div></li>
+      <li><img src="img/cascallo.webp" width="292" height="292" alt="Manel Cascalló"><div><h3>Manel Cascalló, PhD</h3><p>General Director of the Spanish subsidiary. Oncolytic adenovirus developer, patent holder and independent expert for the European Medicines Agency.<sup class="fn"><a href="#fn-1">1</a></sup></p></div></li>
+      <li><img src="img/wacher.webp" width="292" height="292" alt="Vince Wacher"><div><h3>Vince Wacher, PhD</h3><p>Senior Vice President, Corporate and Product Development, with over 30 years in strategy, partnering, research and clinical development.<sup class="fn"><a href="#fn-1">1</a></sup></p></div></li>
+    </ul>
+    <p class="board"><b>Scientific advisors:</b> Ramon Alemany, PhD; Gabriel Capellá, MD, PhD; Josep Tabernero, MD, PhD. <b>Board:</b> Jeffrey J. Kraws (Chairman), Jeffrey Wolf, JD, John Monahan, PhD, Steven Shallcross.<sup class="fn"><a href="#fn-4">4</a></sup></p>
+  </div>
+  <figure class="half-photo">
+    <img src="img/lab-bench-tall.webp" width="597" height="746" alt="A Theriva scientist working at a laboratory bench">
+  </figure>
+</section>
+
+<section class="sec-white investors" id="investors" aria-labelledby="h-inv">
+  <div class="wrap inv-grid">
+    <div class="inv-copy">
+      <p class="eyebrow">For investors</p>
+      <h2 id="h-inv">Follow Theriva from here</h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://therivabio.com/wp-content/uploads/2026/12/Theriva_Corporate_Presentation_Dec_2026.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=investors">View Investor Presentation <span class="arw" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="https://www.sec.gov/Archives/edgar/data/894158/000110465926125918/tmb-20260930x10q.htm">Explore Quarterly Results</a>
+        <a class="btn btn-ghost" href="https://therivabio.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=alerts">Sign up for investor alerts</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Listing</dt><dd>NYSE American: TOVX. A 1-for-30 reverse stock split took effect December 1, 2026.<sup class="fn"><a href="#fn-9" id="fr-9">9</a></sup></dd></div>
+        <div><dt>Cash</dt><dd>$8.5 million at September 30, 2026.<sup class="fn"><a href="#fn-10" id="fr-10">10</a></sup> The company expects its current cash to fund operations into the third quarter of 2027.<sup class="fn"><a href="#fn-7">7</a></sup></dd></div>
+        <div><dt>Out-licensed and sold</dt><dd><span class="nw">SYN-020</span> is licensed to Rasayana Therapeutics ($300,000 upfront, up to $38 million in milestones, plus royalties).<sup class="fn"><a href="#fn-11" id="fr-11">11</a></sup> <span class="nw">SYN-004</span> and related enzymes were sold to Biossil Labs ($350,000 upfront, up to $91 million in milestones, plus royalties; Theriva shares milestones and royalties with PREV ABR, up to $13 million in total).<sup class="fn"><a href="#fn-6">6</a></sup></dd></div>
+        <div><dt>Analyst coverage</dt><dd>A.G.P. / Alliance Global Partners (James Molloy) and Maxim Group (Jason McCarthy, PhD), as listed by the company.<sup class="fn"><a href="#fn-12" id="fr-12">12</a></sup></dd></div>
+        <div><dt>Investor relations</dt><dd>Kevin Gardner, LifeSci Advisors<br><a href="mailto:kgardner@lifesciadvisors.com">kgardner@lifesciadvisors.com</a></dd></div>
+      </dl>
+    </div>
+    <figure class="inv-photo">
+      <img src="img/lab-vials-tall.webp" width="597" height="746" alt="A gloved hand lifting a rack of frozen sample tubes">
+    </figure>
+  </div>
+  <div class="wrap">
+      <h3 class="news-h">Recent news</h3>
+      <ul class="news">
+        <li><time datetime="2026-12-10">Dec 10, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926136108/tm2631626d1_ex99-1.htm">Theriva Biologics Inc. Provides Operational Update</a></li>
+        <li><time datetime="2026-11-12">Nov 12, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926125912/tm2629526d1_ex99-1.htm">Theriva Biologics Reports Third Quarter 2026 Operational Highlights and Financial Results</a></li>
+        <li><time datetime="2026-06-11">Jun 11, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926072633/tm2617564d1_ex99-1.htm">Theriva Biologics Announces Results from <span class="nw">VCN-01</span> Phase 1 Clinical Trial in Head and Neck Cancer Published in Clinical Cancer Research</a></li>
+        <li><time datetime="2026-04-17">Apr 17, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926044906/tm2612012d1_ex99-1.htm">Theriva Biologics Announces Upcoming Presentation of Additional Data from the VIRAGE Phase 2b Clinical Trial of <span class="nw">VCN-01</span> in Metastatic Pancreatic Cancer at AACR 2026 Annual Meeting</a></li>
+        <li><time datetime="2026-03-23">Mar 23, 2026</time><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926033051/tm269559d1_ex99-1.htm">Theriva Biologics Announces Positive End-of-Phase 2 Meeting with U.S. FDA Regarding the Design of a Phase 3 Trial of <span class="nw">VCN-01</span> in Metastatic Pancreatic Ductal Adenocarcinoma</a></li>
+      </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0000894158&amp;type=&amp;dateb=&amp;owner=include&amp;count=40">SEC filings</a>
+      <a href="https://therivabio.com/investors/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=footer">Company investor page</a>
+      <a href="https://therivabio.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=theriva-ir-2026-12&amp;utm_content=footer">therivabio.com</a>
+      <a href="mailto:info@therivabio.com">info@therivabio.com</a>
+    </nav>
+    <h2 class="sources-h">Sources</h2>
+    <ol class="sources">
+      <li id="fn-1"><a href="https://therivabio.com/wp-content/uploads/2026/12/Theriva_Corporate_Presentation_Dec_2026.pdf">Corporate Presentation, December 2026</a></li>
+      <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926033051/tm269559d1_ex99-1.htm">Press release, March 23, 2026: End-of-Phase 2 meeting with FDA</a></li>
+      <li id="fn-3"><a href="https://therivabio.com/our-science/">therivabio.com, Our Science</a></li>
+      <li id="fn-4"><a href="https://therivabio.com/about-us/">therivabio.com, About Us: leadership, advisors and board</a></li>
+      <li id="fn-5"><a href="https://therivabio.com/our-pipeline/">therivabio.com, Our Pipeline</a></li>
+      <li id="fn-6"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926125912/tm2629526d1_ex99-1.htm">Press release, November 12, 2026: Third quarter 2026 results</a></li>
+      <li id="fn-7"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926136108/tm2631626d1_ex99-1.htm">Press release, December 10, 2026: Operational update</a></li>
+      <li id="fn-8"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926072633/tm2617564d1_ex99-1.htm">Press release, June 11, 2026: Clinical Cancer Research publication</a></li>
+      <li id="fn-9"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926133811/tm2630928d1_8k.htm">Form 8-K, December 2, 2026: Reverse stock split</a></li>
+      <li id="fn-10"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926125918/tmb-20260930x10q.htm">Form 10-Q for the quarter ended September 30, 2026</a></li>
+      <li id="fn-11"><a href="https://www.sec.gov/Archives/edgar/data/894158/000110465926016792/tm266493d1_ex99-1.htm">Press release, February 18, 2026: SYN-020 license</a></li>
+      <li id="fn-12"><a href="https://therivabio.com/investors/stock-information/">therivabio.com, Stock Information</a></li>
+    </ol>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Theriva Biologics investor relations website. It is not affiliated with, endorsed by, or maintained by Theriva Biologics, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://therivabio.com/investors/">therivabio.com/investors</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to raise additional capital and to continue as a going concern, about which its Form 10-Q for the quarter ended September 30, 2026 says there is substantial doubt; the outcome of its review of strategic alternatives, which may include a business combination, merger or reverse merger; continued listing on NYSE American; the timing, enrollment and results of clinical trials; whether preclinical and early clinical results will be predictive of later results; funding and partnerships for any pivotal trial; regulatory review and approval; reliance on third parties; and the protection of its intellectual property. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from Theriva's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its December 2026 corporate presentation and press releases through December 10, 2026, the latest available when this page was built. All Theriva product candidates are investigational and none has been approved for sale.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+<script>
+(function(){
+  var st=document.getElementById('wipe-stage'),r=document.getElementById('wipe-range'),b=document.getElementById('wipe-pause'),fig=document.getElementById('hero-motif');
+  if(!st||!r||!b)return;
+  function hold(v){st.style.setProperty('--cut',v+'%');fig.classList.add('held','manual');b.textContent='Play';b.setAttribute('aria-pressed','true')}
+  r.addEventListener('input',function(){hold(r.value)});
+  b.addEventListener('click',function(){
+    if(fig.classList.contains('held')){fig.classList.remove('held','manual');st.style.removeProperty('--cut');b.textContent='Pause';b.setAttribute('aria-pressed','false')}
+    else{var c=getComputedStyle(st).getPropertyValue('--cut');r.value=Math.round(parseFloat(c))||50;hold(r.value)}
+  });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){b.hidden=true;return}
+  setInterval(function(){if(fig.classList.contains('held')||fig.classList.contains('paused'))return;r.value=parseFloat(getComputedStyle(st).getPropertyValue('--cut'))||50},120);
+})();
+</script>
+</body>
+</html>
